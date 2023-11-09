@@ -1,0 +1,66 @@
+# Lab Course Setup
+
+This repository is for developing agents using the ros2 clips executive for the robocup logistics league.
+
+The ros2-clips-executive can be found here: https://github.com/fawkesrobotics/ros2-clips-executive
+
+## General setup for goal-reasoning with the ros2-clips-executive and fawkes:
+
+We have an [ansible](https://www.ansible.com/overview/how-ansible-works) repository within the [carologistics](https://github.com/carologistics) organization (it is private, you will need to be part of the organization to see it).
+
+In order to do the basic setup, follow these steps:
+https://github.com/carologistics/fawkes-robotino/wiki/How-to-setup-on-Fedora
+
+It will provide you with:
+ - the tools from the [robocup-logistics organization](https://github.com/robocup-logistics) you need in order to play RCLL games, namely the rcll-refbox and rcll-refbox-frontend projects
+ - basic ros2 setup on fedora [using these packages](https://copr.fedorainfracloud.org/coprs/tavie/ros2/)
+ - basic fawkes setup with RCLL flavor
+
+## Preface for ROS2
+
+We will use [ros2-humble](https://docs.ros.org/en/humble/Releases/Release-Humble-Hawksbill.html#).
+
+Key aspects when working with ROS 2:
+ - projects contain different packages
+ - packages are organized in workspaces
+ - [colcon](https://docs.ros.org/en/humble/Tutorials/Beginner-Client-Libraries/Colcon-Tutorial.html) is used to build packages in a workspace
+ - [vcstool](https://github.com/dirk-thomas/vcstool) and repos files may be used to fetch packages from multiple sources
+
+## Setup ros2-clips-executive
+
+Firstly, create a directory structure for ros2 workspaces
+
+```bash
+mkdir -p ~/ros2/{cx_ws,labcegor_ws}/src
+```
+
+Then, get the [ros2-clips-executive](https://github.com/fawkesrobotics/ros2-clips-executive):
+
+```bash
+git clone -b dswoboda/simple-agent https://github.com/fawkesrobotics/ros2-clips-executive.git ~/ros2/cx_ws/src/ros2-clips-executive
+cd ~/ros2/cx_ws/src/ros2-clips-executive
+vcs import < dependency.repos
+cd ~/ros2/cx_ws/
+colcon build --symlink-install
+```
+
+source the workspace
+
+```bash
+source ~/ros2/cx_ws/install/setup.bash
+```
+
+## Setup labcegor repository
+
+Clone this repo in the `labcegor_ws` workspace created before and build it as usual.
+Note that the `cx_ws` needs to be sourced in order to build it.
+```bash
+git clone https://github.com/fawkesrobotics/ros2-clips-executive.git ~/ros2/labcegor_ws/src/labcegor
+cd ~/ros2/labcegor_ws/
+colcon build --symlink-install
+```
+
+Also, do a local source to override the cx_bringup package provided by this repository:
+```bash
+source ~/ros2/labcegor_ws/install/local_setup.bash
+```
