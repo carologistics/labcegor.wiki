@@ -72,3 +72,10 @@ ros2 launch labcegor agent.launch.py
 ```
 
 ROS per default saves log files to ~/.ros/log
+
+
+## 23.11.2023
+
+change the branch in the ros2-clips-executive to `tviehmann/lookup-executor-by-node-id|`
+update the labcegor branch to the latest changes
+build both projects again
