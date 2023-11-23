@@ -60,7 +60,13 @@ cd ~/ros2/labcegor_ws/
 colcon build --symlink-install
 ```
 
-Also, do a local source to override the cx_bringup package provided by this repository:
+Also, source this workspace, it contains the labcegor package:
 ```bash
-source ~/ros2/labcegor_ws/install/local_setup.bash
+source ~/ros2/labcegor_ws/install/setup.bash
+```
+
+You can run the agent through:
+```bash
+cd ~/ros2/labcegor_ws/
+ros2 launch labcegor agent.launch.py
 ```
