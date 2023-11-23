@@ -70,3 +70,5 @@ You can run the agent through:
 cd ~/ros2/labcegor_ws/
 ros2 launch labcegor agent.launch.py
 ```
+
+ROS per default saves log files to ~/.ros/log
