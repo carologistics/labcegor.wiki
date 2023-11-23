@@ -87,6 +87,7 @@ It contains a path that you need to adjust to your setup.
 
 
 For Protobuf communication, the code that interfaces between clips and protobuf is here:
+
 https://github.com/fawkesrobotics/clips-protobuf/tree/dswoboda/ros2-cx-adaptions/src
 
 The old agend is a good starting point to check out how to interact with the refbox, in refbox-worldmodel.clp we have the receiver side, which takes information from the refbox:
@@ -94,5 +95,20 @@ The old agend is a good starting point to check out how to interact with the ref
 https://github.com/carologistics/fawkes-robotino/blob/master/src/clips-specs/rcll-central/refbox-worldmodel.clp
 
 In refbox-actions.clp we have code that sends messages to the refbox:
+
 https://github.com/carologistics/fawkes-robotino/blob/master/src/clips-specs/rcll-central/refbox-actions.clp
- 
+
+If you want to receive protobuf messages, you will need to launch the refbox:
+
+One terminal needs to run the refbox:
+```bash
+cd ~/rcll-refbox/bin
+./llsf-refbox --cfg-mps mps/mockup_mps.yaml
+
+```
+And another terminal is for the frontend:
+ ```bash
+cd ~/rcll-refbox-frontend/
+npm run server
+```
+Once these are running, go to the frontend website, set a team, go to the setup phase, and then switch to production phase.
