@@ -84,3 +84,15 @@ build both projects again
 
 open the clips_executive.yaml file in the labcegor package (params directory) and search for the value of clips-dir.
 It contains a path that you need to adjust to your setup.
+
+
+For Protobuf communication, the code that interfaces between clips and protobuf is here:
+https://github.com/fawkesrobotics/clips-protobuf/tree/dswoboda/ros2-cx-adaptions/src
+
+The old agend is a good starting point to check out how to interact with the refbox, in refbox-worldmodel.clp we have the receiver side, which takes information from the refbox:
+
+https://github.com/carologistics/fawkes-robotino/blob/master/src/clips-specs/rcll-central/refbox-worldmodel.clp
+
+In refbox-actions.clp we have code that sends messages to the refbox:
+https://github.com/carologistics/fawkes-robotino/blob/master/src/clips-specs/rcll-central/refbox-actions.clp
+ 
