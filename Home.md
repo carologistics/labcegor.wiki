@@ -55,7 +55,7 @@ source ~/ros2/cx_ws/install/setup.bash
 Clone this repo in the `labcegor_ws` workspace created before and build it as usual.
 Note that the `cx_ws` needs to be sourced in order to build it.
 ```bash
-git clone https://github.com/fawkesrobotics/ros2-clips-executive.git ~/ros2/labcegor_ws/src/labcegor
+git clone https://github.com/carologistics/labcegor.git ~/ros2/labcegor_ws/src/labcegor
 cd ~/ros2/labcegor_ws/
 colcon build --symlink-install
 ```
