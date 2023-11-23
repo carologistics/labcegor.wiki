@@ -81,3 +81,6 @@ change the branch in the ros2-clips-executive to `tviehmann/lookup-executor-by-n
 update the labcegor branch to the latest changes
 
 build both projects again
+
+open the clips_executive.yaml file in the labcegor package (params directory) and search for the value of clips-dir.
+It contains a path that you need to adjust to your setup.
