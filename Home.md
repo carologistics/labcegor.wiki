@@ -90,7 +90,7 @@ For Protobuf communication, the code that interfaces between clips and protobuf 
 
 https://github.com/fawkesrobotics/clips-protobuf/tree/dswoboda/ros2-cx-adaptions/src
 
-The old agend is a good starting point to check out how to interact with the refbox, in refbox-worldmodel.clp we have the receiver side, which takes information from the refbox:
+The old agent is a good starting point to check out how to interact with the refbox, in refbox-worldmodel.clp we have the receiver side, which takes information from the refbox:
 
 https://github.com/carologistics/fawkes-robotino/blob/master/src/clips-specs/rcll-central/refbox-worldmodel.clp
 
@@ -112,3 +112,15 @@ cd ~/rcll-refbox-frontend/
 npm run server
 ```
 Once these are running, go to the frontend website, set a team, go to the setup phase, and then switch to production phase.
+
+
+## 30.11.2023
+
+change the branch in the ros2-clips-executive to `tviehmann/dummy_skiller`
+
+update the labcegor branch to the latest changes
+
+build both projects again
+
+There is an updated wiki page in the ros2-clips-executive repository, it might be useful:
+https://github.com/fawkesrobotics/ros2-clips-executive/wiki/Setting-up-a-new-Agent
