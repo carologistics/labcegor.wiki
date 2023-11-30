@@ -124,3 +124,6 @@ build both projects again
 
 There is an updated wiki page in the ros2-clips-executive repository, it might be useful:
 https://github.com/fawkesrobotics/ros2-clips-executive/wiki/Setting-up-a-new-Agent
+
+The list of clips files to load from are located here:
+https://github.com/fawkesrobotics/ros2-clips-executive/tree/master/cx_clips_executive/clips/core
