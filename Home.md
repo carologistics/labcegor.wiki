@@ -73,6 +73,30 @@ ros2 launch labcegor agent.launch.py
 
 ROS per default saves log files to ~/.ros/log
 
+##Git Rules
+
+Labcegor is the base repository for the Lab. Please create a new branch for each year of the Lab session eg. for 2023 it is Labcegor_2023WS.
+
+Similarly, each student working on that year's Labcegor branch should create individual branches using their initials from that branch eg. adas/labcegor.
+
+EXAMPLE:
+
+I want to create a "feature branch" from the Labcegor_2023WS branch.
+
+Currently on the branch Labcegor_2023WS, I do:
+
+```bash
+git checkout -b adas/myfeature Labcegor_2023WS
+```
+... (some work)
+
+```bash
+git commit -am "Domain: my first feature"
+git push origin adas/myfeature
+```
+Please use meaningful comments for each commit
+
+Please use the reviewer system for every pull request that is made. 
 
 ## 23.11.2023
 
