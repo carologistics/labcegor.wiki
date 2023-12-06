@@ -77,7 +77,7 @@ ROS per default saves log files to ~/.ros/log
 
 Labcegor is the base repository for the Lab. Please create a new branch for each year of the Lab session eg. for 2023 it is Labcegor_2023WS.
 
-Similarly, each student working on that year's Labcegor branch should create individual branches using their initials from that branch eg. adas/labcegor.
+Similarly, each student working on that year's Labcegor branch should create individual work branches using their initials from that branch eg. adas/labcegor.
 
 EXAMPLE:
 
