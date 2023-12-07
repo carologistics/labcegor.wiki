@@ -158,13 +158,12 @@ In order to not multicast to other lab machines, we will need the following cycl
 ```
  <?xml version="1.0" encoding="UTF-8" ?>
  <?xml-model href="https://raw.githubusercontent.com/eclipse-cyclonedds/cyclonedds/master/etc/cyclonedds.xsd" schematypens="http://www.w3.org/2001/XMLSchema" ?><CycloneDDS xmlns="https://cdds.io/config">
-<Domain Id= "any">
-<General>
-    <AllowMulticast>false</AllowMulticast>
-    <EnableMulticastLoopback>true</EnableMulticastLoopback> 
-</General>      
-<Compatibility>
-      <StandardsConformance>lax</StandardsConformance> </Compatibility>    
+	<Domain Id= "any">
+		<General>
+      <NetworkInterfaceAddress>127.0.0.1</NetworkInterfaceAddress>
+      <AllowMulticast>true</AllowMulticast>
+      <EnableMulticastLoopback>true</EnableMulticastLoopback>
+</General>
 </Domain> 
 </CycloneDDS>
 ```
