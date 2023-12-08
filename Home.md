@@ -152,19 +152,21 @@ https://github.com/fawkesrobotics/ros2-clips-executive/wiki/Setting-up-a-new-Age
 The list of clips files to load from are located here:
 https://github.com/fawkesrobotics/ros2-clips-executive/tree/master/cx_clips_executive/clips/core
 
-## Cyclone DDS config
+## Cyclone DDS Config
 In order to not multicast to other lab machines, we will need the following cyclonedds config:
 
 ```
- <?xml version="1.0" encoding="UTF-8" ?>
- <?xml-model href="https://raw.githubusercontent.com/eclipse-cyclonedds/cyclonedds/master/etc/cyclonedds.xsd" schematypens="http://www.w3.org/2001/XMLSchema" ?><CycloneDDS xmlns="https://cdds.io/config">
+<?xml version="1.0" encoding="UTF-8" ?>
+<?xml-model href="https://raw.githubusercontent.com/eclipse-cyclonedds/cyclonedds/master/etc/cyclonedds.xsd" schematypens="http://www.w3.org/2001/XMLSchema" ?><CycloneDDS xmlns="https://cdds.io/config">
 	<Domain Id= "any">
 		<General>
-      <NetworkInterfaceAddress>127.0.0.1</NetworkInterfaceAddress>
-      <AllowMulticast>true</AllowMulticast>
-      <EnableMulticastLoopback>true</EnableMulticastLoopback>
-</General>
-</Domain> 
+			<Interfaces>
+				<NetworkInterface address="127.0.0.1"/> 
+			</Interfaces>
+		<AllowMulticast>false</AllowMulticast>
+		<EnableMulticastLoopback>true</EnableMulticastLoopback>
+		</General>
+	</Domain> 
 </CycloneDDS>
 ```
 to enable cyclonedds, put this in your .carologistics_bashrc:
