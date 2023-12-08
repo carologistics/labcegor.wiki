@@ -163,7 +163,7 @@ In order to not multicast to other lab machines, we will need the following cycl
 		<Interfaces>
 			<NetworkInterface address="127.0.0.1"/> 
 		</Interfaces>
-	<AllowMulticast>false</AllowMulticast>
+	<AllowMulticast>true</AllowMulticast>
 	<EnableMulticastLoopback>true</EnableMulticastLoopback>
 	</General>
 </Domain> 
