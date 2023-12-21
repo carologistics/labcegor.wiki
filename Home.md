@@ -133,7 +133,7 @@ cd ~/rcll-refbox/bin
 And another terminal is for the frontend:
  ```bash
 cd ~/rcll-refbox-frontend/
-npm run server
+npm run serve
 ```
 Once these are running, go to the frontend website, set a team, go to the setup phase, and then switch to production phase.
 
