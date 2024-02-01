@@ -152,6 +152,10 @@ https://github.com/fawkesrobotics/ros2-clips-executive/wiki/Setting-up-a-new-Age
 The list of clips files to load from are located here:
 https://github.com/fawkesrobotics/ros2-clips-executive/tree/master/cx_clips_executive/clips/core
 
+## Cyclone DDS Config 02.01.2024
+Please check out the branch `tviehmann/mongodb-storage-cleanup` in the refbox and then build it again (`make -j` in main directory).
+Also, make sure your `refbox-frontend` is on the dev branch and the latest changes are pulled. To build the frontend, run `npm run build` or `yarn run build`, depending on which bundler you use.
+
 ## Cyclone DDS Config
 In order to not multicast to other lab machines, we will need the following cyclonedds config:
 
