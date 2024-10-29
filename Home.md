@@ -71,7 +71,7 @@ Note: Make sure to always be on the correct branch, which for now is `tviehmann/
 4. [Executive Plugin](https://github.com/fawkesrobotics/ros2-clips-executive/tree/tviehmann/major-cleanup/cx_plugins/executive_plugin/README.md)
 3. [cx_bringup](https://github.com/fawkesrobotics/ros2-clips-executive/blob/tviehmann/major-cleanup/cx_bringup/README.md)
 
-**Task 3:** Utilizing the FileLoad plugin and the Executive plugin, try to write a plugin
+**Task 3:** Utilizing the FileLoad plugin and the Executive plugin, try to control the Turtlebot by publishing to the topics `/turtle1/cmd_vel` and subscribing to the topic `/turtle1/pose`
 
 ## Cyclone DDS Config
 In order to not multicast to other lab machines, we will need the following cyclonedds config:
