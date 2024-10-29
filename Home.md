@@ -71,7 +71,92 @@ Note: Make sure to always be on the correct branch, which for now is `tviehmann/
 4. [Executive Plugin](https://github.com/fawkesrobotics/ros2-clips-executive/tree/tviehmann/major-cleanup/cx_plugins/executive_plugin/README.md)
 3. [cx_bringup](https://github.com/fawkesrobotics/ros2-clips-executive/blob/tviehmann/major-cleanup/cx_bringup/README.md)
 
-**Task 3:** Utilizing the FileLoad plugin and the Executive plugin, try to control the Turtlebot by publishing to the topics `/turtle1/cmd_vel` and subscribing to the topic `/turtle1/pose`
+**Task 3:** Utilizing the FileLoad plugin and the Executive plugin, try to control the Turtlebot by publishing to the topics `/turtle1/cmd_vel` and subscribing to the topic `/turtle1/pose`. Try to steer the turtle to a position of your choice (within some tolerances) using these topics.
+
+You can use this repository to start the task and you should perform a few basic steps that will help you on your mission:
+1. Create a new workspace (e.g., `~/ros2/labcegor_ws`)
+2. inside the `src` directory of the workspace, create a new package, e.g., via:
+```
+ ros2 pkg create --build-type ament_cmake --license Apache-2.0 labcegor_bringup
+```
+3. Inside the package, you need `param` and `launch` and `clips` directories directories that also need to be installed in the respective CMakeLists.txt via 
+```cmake
+install(DIRECTORY launch params DESTINATION share/${PROJECT_NAME})
+install(DIRECTORY clips/ DESTINATION share/${PROJECT_NAME}/clips/${PROJECT_NAME}/)
+``` 
+4. A simple launch file adapted from cx_bringup will probably suffice for you:
+```python
+import os
+
+from ament_index_python.packages import get_package_share_directory
+
+from launch import LaunchDescription
+from launch.actions import DeclareLaunchArgument, SetEnvironmentVariable
+from launch.actions import OpaqueFunction
+from launch.substitutions import LaunchConfiguration
+from launch_ros.actions import Node
+
+
+def launch_with_context(context, *args, **kwargs):
+    expertino_dir = get_package_share_directory('expertino')
+    manager_config = LaunchConfiguration("manager_config")
+    log_level = LaunchConfiguration('log_level')
+    manager_config_file = os.path.join(expertino_dir, "params", manager_config.perform(context))
+    declare_model_file_cmd = DeclareLaunchArgument(
+        'model_file',
+        default_value=os.path.join(expertino_dir + "/clips/domain.pddl"),
+        description='PDDL Model file')
+
+
+    cx_node = Node(
+        package='cx_bringup',
+        executable='cx_node',
+        output='screen',
+        emulate_tty=True,
+        parameters=[
+            manager_config_file,
+        ],
+        arguments=['--ros-args', '--log-level', log_level]
+    )
+    return [cx_node]
+
+def generate_launch_description():
+    declare_log_level_ = DeclareLaunchArgument(
+        "log_level",
+        default_value='info',
+        description="Logging level for cx_node executable",
+    )
+    declare_manager_config = DeclareLaunchArgument(
+        "manager_config",
+        default_value="clips_env_manager.yaml",
+        description="Name of the CLIPS environment manager configuration",
+    )
+
+    refbox_node = Node(
+            package='expertino',
+            executable='refbox.py',
+            name='refbox_node',
+            output='screen',  # Show the output in the terminal
+            emulate_tty=True,  # Emulate a terminal to support interactive commands
+            parameters=[
+                {'terminal': 'gnome-terminal'},
+                {'shell': 'bash'}
+            ],
+        )
+
+    # The lauchdescription to populate with defined CMDS
+    ld = LaunchDescription()
+
+    ld.add_action(declare_log_level_)
+    ld.add_action(declare_manager_config)
+    # ld.add_action(plansys2_node_cmd)
+
+    ld.add_action(OpaqueFunction(function=launch_with_context))
+    #ld.add_action(refbox_node)
+
+    return ld
+```
+
 
 ## Cyclone DDS Config
 In order to not multicast to other lab machines, we will need the following cyclonedds config:
