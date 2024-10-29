@@ -19,7 +19,7 @@ Key aspects when working with ROS 2:
 
 ### Getting familiar with ROS 2 base installation
 
-ROS 2 offers several [meta packages](https://ros.org/reps/rep-2001.html that can provide you with the core features needed in every ROS environment.
+ROS 2 offers several [meta packages](https://ros.org/reps/rep-2001.html) that can provide you with the core features needed in every ROS environment.
 
 On Ubuntu machines the base installation is located under `/opt/ros/jazzy`, **on our Fedora-based lab machines the base installation is located at** `/usr/lib64/ros2-jazzy` as this matches packaging guidelines for fedora. The ROS packages on fedora come from [here](https://copr.fedorainfracloud.org/coprs/tavie/ros2/).
 
