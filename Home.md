@@ -4,157 +4,74 @@ This repository is for developing agents using the ros2 clips executive for the 
 
 The ros2-clips-executive can be found here: https://github.com/fawkesrobotics/ros2-clips-executive
 
-## General setup for goal-reasoning with the ros2-clips-executive and fawkes:
-
-We have an [ansible](https://www.ansible.com/overview/how-ansible-works) repository within the [carologistics](https://github.com/carologistics) organization (it is private, you will need to be part of the organization to see it).
-
-In order to do the basic setup, follow these steps:
-https://github.com/carologistics/fawkes-robotino/wiki/How-to-setup-on-Fedora
-
-It will provide you with:
- - the tools from the [robocup-logistics organization](https://github.com/robocup-logistics) you need in order to play RCLL games, namely the rcll-refbox and rcll-refbox-frontend projects
- - basic ros2 setup on fedora [using these packages](https://copr.fedorainfracloud.org/coprs/tavie/ros2/)
- - basic fawkes setup with RCLL flavor
+## General setup for goal-reasoning with the ros2-clips-executive:
 
 ## Preface for ROS2
 
-We will use [ros2-humble](https://docs.ros.org/en/humble/Releases/Release-Humble-Hawksbill.html#).
+We will use [ros2 jazzy](https://docs.ros.org/en/jazzy/index.html).
 
 Key aspects when working with ROS 2:
- - projects contain different packages
- - packages are organized in workspaces
- - [colcon](https://docs.ros.org/en/humble/Tutorials/Beginner-Client-Libraries/Colcon-Tutorial.html) is used to build packages in a workspace
- - [vcstool](https://github.com/dirk-thomas/vcstool) and repos files may be used to fetch packages from multiple sources
+ - projects utilize different packages
+ - packages are organized in [workspaces](https://docs.ros.org/en/jazzy/Tutorials/Beginner-Client-Libraries/Creating-A-Workspace/Creating-A-Workspace.html)
+ - [colcon](https://docs.ros.org/en/jazzy/Tutorials/Beginner-Client-Libraries/Colcon-Tutorial.html) is used to build packages in a workspace
+ - [vcstool](https://github.com/dirk-thomas/vcstool) and repos files may be used to fetch packages from multiple sources to easily set up workspaces
+ - ROS is tightly scoped, workspaces need to be sourced for them to be available in your current environment (here, environment typically refers to your current terminal)
+
+### Getting familiar with ROS 2 base installation
+
+ROS 2 offers several [meta packages](https://ros.org/reps/rep-2001.html that can provide you with the core features needed in every ROS environment.
+
+On Ubuntu machines the base installation is located under `/opt/ros/jazzy`, **on our Fedora-based lab machines the base installation is located at** `/usr/lib64/ros2-jazzy` as this matches packaging guidelines for fedora. The ROS packages on fedora come from [here](https://copr.fedorainfracloud.org/coprs/tavie/ros2/).
+
+To source your base installation, simply run:
+```
+source /usr/lib64/ros2-jazzy/setup.bash
+```
+This will give you access in your current terminal to basic ros2 features, such as the ros2 command line interface [ros2cli](https://docs.ros.org/en/jazzy/Tutorials/Beginner-CLI-Tools.html).
+
+```bash
+ros2 --help           # check out what the cli offers
+ros2 pkg list         # example to list all packages known in your environment
+ament_index packages  # another useful tool to query the ament_index directly, which is enabling all this scoping magic
+```
+
+** Task 1:** Get familiar with the basics of ROS 2 by doing the [basic CLI tutorials](https://docs.ros.org/en/jazzy/Tutorials/Beginner-CLI-Tools.html)
+
+Notes:
+1) You do not have to (and in fact, can not install anything on the system, meaning that you should ignore all commands asking you to install packages via `apt` as those packages should already be available for you and are installed via `dnf` by the system administrator.
+2) Remember, sourcing the base installation is different compared to the description in the tutorials, as described above!
+
 
 ## Setup ros2-clips-executive
+Now that you are familiar with the basics of ROS, ime to setup our infrastructure with CLIPS:
+
+We will setup the our project using 3 different workspaces as follows follows:
+```bash
+ros2/
+ deps_clips_executive_ws # for dependencies that we do not need to update
+ clips_executive_ws
+ labcegor_ws
+```
+The idea is to have one workspace for dependencies that are not relevant.
 
 Firstly, create a directory structure for ros2 workspaces
 
 ```bash
-mkdir -p ~/ros2/{cx_ws,labcegor_ws}/src
+mkdir -p ~/ros2/{clips_executive_ws,deps_clips_executive_ws/labcegor_ws}/src
 ```
 
-Then, get the [ros2-clips-executive](https://github.com/fawkesrobotics/ros2-clips-executive):
+Then, get the [ros2-clips-executive](https://github.com/fawkesrobotics/ros2-clips-executive/tree/tviehmann/major-cleanup) by following the build steps.
 
-```bash
-git clone -b dswoboda/simple-agent https://github.com/fawkesrobotics/ros2-clips-executive.git ~/ros2/cx_ws/src/ros2-clips-executive
-cd ~/ros2/cx_ws/src/ros2-clips-executive
-vcs import < dependency.repos
-cd ~/ros2/cx_ws/
-colcon build --symlink-install
-```
+Note: Make sure to always be on the correct branch, which for now is `tviehmann/major-cleanup`.
 
-source the workspace
+**Task 2:** Get Familiar with the CLIPS-Executive by reading through the following readmes:
+1. [Main repository](https://github.com/fawkesrobotics/ros2-clips-executive/blob/tviehmann/major-cleanup/README.md)
+2. [CLIPS Environment Manager](https://github.com/fawkesrobotics/ros2-clips-executive/blob/tviehmann/major-cleanup/cx_clips_env_manager/README.md)
+3. [File Load Plugin](https://github.com/fawkesrobotics/ros2-clips-executive/blob/tviehmann/major-cleanup/cx_plugin/README.md)
+4. [Executive Plugin](https://github.com/fawkesrobotics/ros2-clips-executive/tree/tviehmann/major-cleanup/cx_plugins/executive_plugin/README.md)
+3. [cx_bringup](https://github.com/fawkesrobotics/ros2-clips-executive/blob/tviehmann/major-cleanup/cx_bringup/README.md)
 
-```bash
-source ~/ros2/cx_ws/install/setup.bash
-```
-
-## Setup labcegor repository
-
-Clone this repo in the `labcegor_ws` workspace created before and build it as usual.
-Note that the `cx_ws` needs to be sourced in order to build it.
-```bash
-git clone https://github.com/carologistics/labcegor.git ~/ros2/labcegor_ws/src/labcegor
-cd ~/ros2/labcegor_ws/
-colcon build --symlink-install
-```
-
-Also, source this workspace, it contains the labcegor package:
-```bash
-source ~/ros2/labcegor_ws/install/setup.bash
-```
-
-You can run the agent through:
-```bash
-cd ~/ros2/labcegor_ws/
-ros2 launch labcegor agent.launch.py
-```
-
-ROS per default saves log files to ~/.ros/log
-
-## Git Rules
-
-Labcegor is the base repository for the Lab. Please create a new branch for each year of the Lab session eg. for 2023 it is Labcegor_2023WS.
-
-Similarly, each student working on that year's Labcegor branch should create individual work branches using their initials from that branch eg. adas/labcegor.
-
-EXAMPLE:
-
-I want to create a "feature branch" from the Labcegor_2023WS branch.
-
-Currently on the branch Labcegor_2023WS, I do:
-
-```bash
-git checkout -b adas/myfeature Labcegor_2023WS
-```
-... (some work)
-
-```bash
-git commit -am "Domain: my first feature"
-git push origin adas/myfeature
-```
-Please use meaningful comments for each commit
-
-Please use the reviewer system for every pull request that is made. 
-
-## 23.11.2023
-
-change the branch in the ros2-clips-executive to `tviehmann/lookup-executor-by-node-id`
-
-update the labcegor branch to the latest changes
-
-build both projects again
-
-open the clips_executive.yaml file in the labcegor package (params directory) and search for the value of clips-dir.
-It contains a path that you need to adjust to your setup.
-
-
-For Protobuf communication, the code that interfaces between clips and protobuf is here:
-
-https://github.com/fawkesrobotics/clips-protobuf/tree/dswoboda/ros2-cx-adaptions/src
-
-The old agent is a good starting point to check out how to interact with the refbox, in refbox-worldmodel.clp we have the receiver side, which takes information from the refbox:
-
-https://github.com/carologistics/fawkes-robotino/blob/master/src/clips-specs/rcll-central/refbox-worldmodel.clp
-
-In refbox-actions.clp we have code that sends messages to the refbox:
-
-https://github.com/carologistics/fawkes-robotino/blob/master/src/clips-specs/rcll-central/refbox-actions.clp
-
-If you want to receive protobuf messages, you will need to launch the refbox:
-
-One terminal needs to run the refbox:
-```bash
-cd ~/rcll-refbox/bin
-./llsf-refbox --cfg-mps mps/mockup_mps.yaml
-
-```
-And another terminal is for the frontend:
- ```bash
-cd ~/rcll-refbox-frontend/
-npm run serve
-```
-Once these are running, go to the frontend website, set a team, go to the setup phase, and then switch to production phase.
-
-
-## 30.11.2023
-
-change the branch in the ros2-clips-executive to `tviehmann/dummy_skiller`
-
-update the labcegor branch to the latest changes
-
-build both projects again
-
-There is an updated wiki page in the ros2-clips-executive repository, it might be useful:
-https://github.com/fawkesrobotics/ros2-clips-executive/wiki/Setting-up-a-new-Agent
-
-The list of clips files to load from are located here:
-https://github.com/fawkesrobotics/ros2-clips-executive/tree/master/cx_clips_executive/clips/core
-
-## 02.01.2024
-Please check out the branch `tviehmann/mongodb-storage-cleanup` in the refbox and then build it again (`make -j` in main directory).
-Also, make sure your `refbox-frontend` is on the dev branch and the latest changes are pulled. To build the frontend, run `npm run build` or `yarn run build`, depending on which bundler you use.
+**Task 3:** Utilizing the FileLoad plugin and the Executive plugin, try to write a plugin
 
 ## Cyclone DDS Config
 In order to not multicast to other lab machines, we will need the following cyclonedds config:
@@ -174,7 +91,7 @@ In order to not multicast to other lab machines, we will need the following cycl
 </CycloneDDS>
 
 ```
-to enable cyclonedds, put this in your .carologistics_bashrc:
+to enable cyclonedds, put this in your .ashrc:
 ```
   export RMW_IMPLEMENTATION=rmw_cyclonedds_cpp
   export CYCLONEDDS_URI=file:///home/<YOUR-USER-NAME>/cyclone_dds.xml
