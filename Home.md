@@ -35,7 +35,7 @@ ros2 pkg list         # example to list all packages known in your environment
 ament_index packages  # another useful tool to query the ament_index directly, which is enabling all this scoping magic
 ```
 
-** Task 1:** Get familiar with the basics of ROS 2 by doing the [basic CLI tutorials](https://docs.ros.org/en/jazzy/Tutorials/Beginner-CLI-Tools.html)
+**Task 1:** Get familiar with the basics of ROS 2 by doing the [basic CLI tutorials](https://docs.ros.org/en/jazzy/Tutorials/Beginner-CLI-Tools.html)
 
 Notes:
 1) You do not have to (and in fact, can not install anything on the system, meaning that you should ignore all commands asking you to install packages via `apt` as those packages should already be available for you and are installed via `dnf` by the system administrator.
