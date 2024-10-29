@@ -177,7 +177,7 @@ In order to not multicast to other lab machines, we will need the following cycl
 </CycloneDDS>
 
 ```
-to enable cyclonedds, put this in your .ashrc:
+to enable cyclonedds, put this in your .bashrc:
 ```
   export RMW_IMPLEMENTATION=rmw_cyclonedds_cpp
   export CYCLONEDDS_URI=file:///home/<YOUR-USER-NAME>/cyclone_dds.xml
