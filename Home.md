@@ -160,9 +160,14 @@ def generate_launch_description():
 
 
 ## Cyclone DDS Config
-In order to not multicast to other lab machines, we will need the following cyclonedds config:
-
-```<?xml version="1.0" encoding="UTF-8" ?>
+In order to not multicast to other lab machines, we will need to setup [Cyclone-DDS](https://cyclonedds.io/docs/cyclonedds/latest/config/index.html).
+Open a new file in the editor of your choice:
+```bash
+gedit ~/cyclone_dds.xml
+```
+Paste this in:
+```xml
+<?xml version="1.0" encoding="UTF-8" ?>
 <?xml-model href="https://raw.githubusercontent.com/eclipse-cyclonedds/cyclonedds/master/etc/cyclonedds.xsd" schematypens="http://www.w3.org/2001/XMLSchema" ?>
 <CycloneDDS xmlns="https://cdds.io/config">
 <Domain Id= "any">
@@ -177,8 +182,22 @@ In order to not multicast to other lab machines, we will need the following cycl
 </CycloneDDS>
 
 ```
-to enable cyclonedds, put this in your .bashrc:
+Lastly, register Cyclone-DDS as your ROS middleware (replace `<YOUR-USER-NAME>` by your user name) by putting these lines in your terminal config (`.bashrc`):
+```bash
+gedit ~/.config.xml
 ```
+```bash
   export RMW_IMPLEMENTATION=rmw_cyclonedds_cpp
   export CYCLONEDDS_URI=file:///home/<YOUR-USER-NAME>/cyclone_dds.xml
+```
+Notes:
+1) This In order for these changes to take effect in existing terminals (and terminal tabs), they need to reload the `.bashrc` again:
+
+```bash
+source ~/.bashrc
+```
+2) It might require to stop the ros2 daemon once for the changes to take effect:
+
+```bash
+ros2 daemon stop
 ```
