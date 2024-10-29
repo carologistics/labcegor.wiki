@@ -69,6 +69,7 @@ Note: Make sure to always be on the correct branch, which for now is `tviehmann/
 2. [CLIPS Environment Manager](https://github.com/fawkesrobotics/ros2-clips-executive/blob/tviehmann/major-cleanup/cx_clips_env_manager/README.md)
 3. [File Load Plugin](https://github.com/fawkesrobotics/ros2-clips-executive/blob/tviehmann/major-cleanup/cx_plugin/README.md)
 4. [Executive Plugin](https://github.com/fawkesrobotics/ros2-clips-executive/tree/tviehmann/major-cleanup/cx_plugins/executive_plugin/README.md)
+5. [Executive Plugin](https://github.com/fawkesrobotics/ros2-clips-executive/tree/tviehmann/major-cleanup/cx_plugins/ros_msgs_plugin/README.md)
 3. [cx_bringup](https://github.com/fawkesrobotics/ros2-clips-executive/blob/tviehmann/major-cleanup/cx_bringup/README.md)
 
 **Task 3:** Utilizing the FileLoad plugin and the Executive plugin, try to control the Turtlebot by publishing to the topics `/turtle1/cmd_vel` and subscribing to the topic `/turtle1/pose`. Try to steer the turtle to a position of your choice (within some tolerances) using these topics.
