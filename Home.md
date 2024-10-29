@@ -2,7 +2,7 @@
 
 This repository is for developing agents using the ros2 clips executive for the robocup logistics league.
 
-The ros2-clips-executive can be found here: https://github.com/fawkesrobotics/ros2-clips-executive
+The ros2-clips-executive can be found here: https://github.com/fawkesrobotics/ros2-clips-executive/tree/tviehmann/major-cleanup
 
 ## General setup for goal-reasoning with the ros2-clips-executive:
 
