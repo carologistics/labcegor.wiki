@@ -3,8 +3,7 @@
 1. Configure your git name and mail (e.g., "John Doe" and "john.doe@rwth-aachen.de" (via `git config --global user.name` and `git config --global user.email`) The mail address should also be known to github.
  If you already have commits with a wrong author or email, the following script may be useful for you to fix your commit history: https://gist.github.com/morxa/c021d192dc077556ada76960d7b481ab
 2. Generate an SSH key on your workstation and register it with your github account.
-3. We have server-sided checks that will complain if the code could be improved. In order for you to follow these guidelines, set up [pre-commit](https://github.com/carologistics/pre-commit) on your local repositories.
-4. Set up your preferred editor when handling git. E.g., if you want to use vim: 
+3. 4. Set up your preferred editor when handling git. E.g., if you want to use vim: 
 ```bash
 git config --global core.editor "vim"
 ```
