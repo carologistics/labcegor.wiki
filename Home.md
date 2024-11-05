@@ -102,7 +102,7 @@ def launch_with_context(context, *args, **kwargs):
     labcegor_dir = get_package_share_directory('labcegor_bringup')
     manager_config = LaunchConfiguration("manager_config")
     log_level = LaunchConfiguration('log_level')
-    manager_config_file = os.path.join(expertino_dir, "params", manager_config.perform(context))
+    manager_config_file = os.path.join(labcegor_dir, "params", manager_config.perform(context))
 
     cx_node = Node(
         package='cx_bringup',
