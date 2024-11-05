@@ -80,7 +80,7 @@ You can use this repository to start the task and you should perform a few basic
 ```
  ros2 pkg create --build-type ament_cmake --license Apache-2.0 labcegor_bringup
 ```
-3. Inside the package, you need `param` and `launch` and `clips` directories that also need to be installed in the respective CMakeLists.txt via 
+3. Inside the package, you need `params` and `launch` and `clips` directories that also need to be installed in the respective CMakeLists.txt via 
 ```cmake
 install(DIRECTORY launch params DESTINATION share/${PROJECT_NAME})
 install(DIRECTORY clips/ DESTINATION share/${PROJECT_NAME}/clips/${PROJECT_NAME}/)
