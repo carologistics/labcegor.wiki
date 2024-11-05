@@ -99,15 +99,10 @@ from launch_ros.actions import Node
 
 
 def launch_with_context(context, *args, **kwargs):
-    expertino_dir = get_package_share_directory('expertino')
+    labcegor_dir = get_package_share_directory('labcegor_bringup')
     manager_config = LaunchConfiguration("manager_config")
     log_level = LaunchConfiguration('log_level')
     manager_config_file = os.path.join(expertino_dir, "params", manager_config.perform(context))
-    declare_model_file_cmd = DeclareLaunchArgument(
-        'model_file',
-        default_value=os.path.join(expertino_dir + "/clips/domain.pddl"),
-        description='PDDL Model file')
-
 
     cx_node = Node(
         package='cx_bringup',
@@ -133,28 +128,13 @@ def generate_launch_description():
         description="Name of the CLIPS environment manager configuration",
     )
 
-    refbox_node = Node(
-            package='expertino',
-            executable='refbox.py',
-            name='refbox_node',
-            output='screen',  # Show the output in the terminal
-            emulate_tty=True,  # Emulate a terminal to support interactive commands
-            parameters=[
-                {'terminal': 'gnome-terminal'},
-                {'shell': 'bash'}
-            ],
-        )
-
     # The lauchdescription to populate with defined CMDS
     ld = LaunchDescription()
 
     ld.add_action(declare_log_level_)
     ld.add_action(declare_manager_config)
-    # ld.add_action(plansys2_node_cmd)
-
     ld.add_action(OpaqueFunction(function=launch_with_context))
-    #ld.add_action(refbox_node)
-
+   
     return ld
 ```
 
