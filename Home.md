@@ -5,6 +5,7 @@ This repository is for developing agents using the ros2 clips executive for the 
 The ros2-clips-executive can be found here: https://github.com/fawkesrobotics/ros2-clips-executive/tree/tviehmann/major-cleanup
 
 ## Quick Reference
+- [Current Notes](https://github.com/carologistics/labcegor/wiki/2024-Notes#2024-11-12)
 - [Task 1](#Task-1)
 - [Task 2](#Task-2)
 - [Task 3](#Task-3)
