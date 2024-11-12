@@ -4,6 +4,11 @@ This repository is for developing agents using the ros2 clips executive for the 
 
 The ros2-clips-executive can be found here: https://github.com/fawkesrobotics/ros2-clips-executive/tree/tviehmann/major-cleanup
 
+## Quick Reference
+- [Task 1](#Task-1)
+- [Task 2](#Task-2)
+- [Task 3](#Task-3)
+
 ## General setup for goal-reasoning with the ros2-clips-executive:
 
 ## Preface for ROS2
@@ -35,7 +40,8 @@ ros2 pkg list         # example to list all packages known in your environment
 ament_index packages  # another useful tool to query the ament_index directly, which is enabling all this scoping magic
 ```
 
-**Task 1:** Get familiar with the basics of ROS 2 by doing the [basic CLI tutorials](https://docs.ros.org/en/jazzy/Tutorials/Beginner-CLI-Tools.html)
+### Task 1
+Get familiar with the basics of ROS 2 by doing the [basic CLI tutorials](https://docs.ros.org/en/jazzy/Tutorials/Beginner-CLI-Tools.html)
 
 Notes:
 1) You do not have to (and in fact, can not install anything on the system, meaning that you should ignore all commands asking you to install packages via `apt` as those packages should already be available for you and are installed via `dnf` by the system administrator.
@@ -64,7 +70,8 @@ Then, get the [ros2-clips-executive](https://github.com/fawkesrobotics/ros2-clip
 
 Note: Make sure to always be on the correct branch, which for now is `tviehmann/major-cleanup`.
 
-**Task 2:** Get Familiar with the CLIPS-Executive by reading through the following readmes:
+### Task 2
+Get Familiar with the CLIPS-Executive by reading through the following readmes:
 1. [Main repository](https://github.com/fawkesrobotics/ros2-clips-executive/blob/tviehmann/major-cleanup/README.md)
 2. [CLIPS Environment Manager](https://github.com/fawkesrobotics/ros2-clips-executive/blob/tviehmann/major-cleanup/cx_clips_env_manager/README.md)
 3. [File Load Plugin](https://github.com/fawkesrobotics/ros2-clips-executive/blob/tviehmann/major-cleanup/cx_plugins/file_load_plugin/README.md)
@@ -72,11 +79,14 @@ Note: Make sure to always be on the correct branch, which for now is `tviehmann/
 5. [Ros Msgs Plugin](https://github.com/fawkesrobotics/ros2-clips-executive/tree/tviehmann/major-cleanup/cx_plugins/ros_msgs_plugin/README.md)
 3. [cx_bringup](https://github.com/fawkesrobotics/ros2-clips-executive/blob/tviehmann/major-cleanup/cx_bringup/README.md)
 
-**Task 3:** Utilizing the FileLoad plugin and the Executive plugin, try to control the Turtlebot by publishing to the topics `/turtle1/cmd_vel` and subscribing to the topic `/turtle1/pose`. Try to steer the turtle to a position of your choice (within some tolerances) using these topics.
+### Task 3
+Utilizing the RosMsgs, FileLoad and the Executive plugin, try to control the Turtlebot by publishing to the topics `/turtle1/cmd_vel` and subscribing to the topic `/turtle1/pose`.
+The turtle should move in a loop between *bottom-left* (1.0 , 1.0)  *bottom-right* (1.0 , 9.0) *top-right* (9.0 , 9.0) and *top-left* (9.0 , 1.0).
 
+#### 3.1 Workspace Setup
 You can use this repository to start the task and you should perform a few basic steps that will help you on your mission:
 1. Create a new workspace (e.g., `~/ros2/labcegor_ws`)
-2. inside the `src` directory of the workspace, create a new package, e.g., via:
+2. inside the `src` directory of the workspace, clone this repository and create a new package, e.g., via:
 ```
  ros2 pkg create --build-type ament_cmake --license Apache-2.0 labcegor_bringup
 ```
@@ -103,6 +113,11 @@ def launch_with_context(context, *args, **kwargs):
     manager_config = LaunchConfiguration("manager_config")
     log_level = LaunchConfiguration('log_level')
     manager_config_file = os.path.join(labcegor_dir, "params", manager_config.perform(context))
+    # re-issue warning as it is not colored otherwise ...
+    if not os.path.isfile(manager_config_file):
+        logger = get_logger("cx_bringup_launch")
+        logger.warning(f"Parameter file path is not a file: {manager_config_file}")
+
 
     cx_node = Node(
         package='cx_bringup',
@@ -137,6 +152,19 @@ def generate_launch_description():
    
     return ld
 ```
+5. Write a simple CLIPS manager config (you can orient yourself on the [config for the ros msgs plugin example](https://github.com/fawkesrobotics/ros2-clips-executive/blob/tviehmann/major-cleanup/cx_bringup/params/plugin_examples/ros_msgs.yaml) from the **cx_bringup** package.
+#### 3.2 TurtleSim Control
+We use the standard turtlesim simulation launched via:
+```bash
+ros2 run turtlesim turtlesim_node
+```
+Inspect the topics `/turtle1/cmd_vel` and `/turtle1/pose` using the `ros2` cli tool to find out what message types are used and get familiar how to steer the turtle from the command line.
+
+#### 3.3 CLIPS Setup
+Encode the task at hand in CLIPS with the help of the [CLIPS basic programming guide](https://clipsrules.net/documentation/v641/bpg641.pdf) and the documentation for the RosMsgsPlugin (you can of course also look at the provided [usage example](https://github.com/fawkesrobotics/ros2-clips-executive/blob/tviehmann/major-cleanup/cx_bringup/clips/plugin_examples/ros-msgs.clp) from the **cx_bringup** package).
+1. Use deftemplate constructs to encode the task at hand.
+2. Use the deffacts construct to initialize your knowledge about the task.
+3. Write rules to interface with the ROS topics and steer the turtle.
 
 
 ## Cyclone DDS Config
