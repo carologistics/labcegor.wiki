@@ -162,11 +162,13 @@ ros2 run turtlesim turtlesim_node
 Inspect the topics `/turtle1/cmd_vel` and `/turtle1/pose` using the `ros2` cli tool to find out what message types are used and get familiar how to steer the turtle from the command line.
 
 #### 3.3 CLIPS Setup
-Encode the task at hand in CLIPS with the help of the [CLIPS basic programming guide](https://clipsrules.net/documentation/v641/bpg641.pdf) and the documentation for the RosMsgsPlugin (you can of course also look at the provided [usage example](https://github.com/fawkesrobotics/ros2-clips-executive/blob/tviehmann/major-cleanup/cx_bringup/clips/plugin_examples/ros-msgs.clp) from the **cx_bringup** package).
-1. Use deftemplate constructs to encode the task at hand.
-2. Use the deffacts construct to initialize your knowledge about the task.
-3. Write rules to interface with the ROS topics and steer the turtle.
+Encode the task at hand in CLIPS with the help of the [CLIPS basic programming guide (bpg)](https://clipsrules.net/documentation/v641/bpg641.pdf) and the documentation for the RosMsgsPlugin (you can of course also look at the provided [usage example](https://github.com/fawkesrobotics/ros2-clips-executive/blob/tviehmann/major-cleanup/cx_bringup/clips/plugin_examples/ros-msgs.clp) from the **cx_bringup** package).
+1. Use deftemplate constructs to encode the task at hand. (Chapter 3 in bpg)
+2. Use the deffacts construct to initialize your knowledge about the task. (Chapter 4 in bpg)
+3. Write rules to interface with the ROS topics and steer the turtle. (Chapter 5.4 up to 5.4.9 in bpg)
+4. If needed, use deffunctions to write some functions. (Chapter 7 in bpg)
 
+In addition, Chapter 12 (in particular up to 12.14) of the bpg serves as a reference for CLIPS functions available in every environment.
 
 ## Cyclone DDS Config
 In order to not multicast to other lab machines, we will need to setup [Cyclone-DDS](https://cyclonedds.io/docs/cyclonedds/latest/config/index.html).
