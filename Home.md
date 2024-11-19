@@ -9,6 +9,7 @@ The ros2-clips-executive can be found here: https://github.com/fawkesrobotics/ro
 - [Task 1](#Task-1)
 - [Task 2](#Task-2)
 - [Task 3](#Task-3)
+- [Task 4](#Task-4)
 
 ## General setup for goal-reasoning with the ros2-clips-executive:
 
@@ -169,6 +170,51 @@ Encode the task at hand in CLIPS with the help of the [CLIPS basic programming g
 4. If needed, use deffunctions to write some functions. (Chapter 7 in bpg)
 
 In addition, Chapter 12 (in particular up to 12.14) of the bpg serves as a reference for CLIPS functions available in every environment.
+
+### Task 4
+Now that we got the first hang on CLIPS and it`s interfaces to the outside world, we can start with the RoboCup Logistics League Domain.
+
+The required software is bundled via containers with setup files in the [rcll-get-started](https://github.com/robocup-logistics/rcll-get-started/tree/tviehmann/lab-setup) repository.
+```bash
+cd ~/
+git clone -b tviehmann/lab-setup https://github.com/robocup-logistics/rcll-get-started.git
+```
+In essence, just sourcing the contained `setup.sh` file should provide you with a bunch of new terminal commands, all prefixed by `rc_` (press tab twice after typing the prefix to see a full list of commands).
+```
+cd ~/rcll-get-started
+source setup.sh
+```
+We will just need the two commands
+1. `rc_start` which starts everything
+2. `rc_stop` which stops everything
+
+In order to verify that everything works as expected, you can query the state of containers using [podman](https://podman.io/).
+The main useful commands are:
+```bash
+podman ps # shows list of containers
+podman pod ps # shows list of pods
+podman rm <c-id> # removes a container
+podman pod rm <p-id> # removes a pod
+```
+
+#### Starting a Game
+
+1. If everything is running correctly, you should be able to open a browser and go to [localhost:8080](http://localhost:8080) to see the refbox frontend.
+1. Pressing `ctrl` + `alt` + `o` lets you connect as referee.
+1. Press the play button in the top middle to go to Setup Phase
+1. Switch to Procuction phase by clicking on the phase on top.
+
+#### Controlling a Robot via Protobuf
+
+All communication in the RCLL is done via protobuf. The cx_protobuf_plugin of the CLIPS-Executive lets you interface with protobuf from within CLIPS.
+
+There is already a useful repository containing message definitions at https://github.com/carologistics/rcll-protobuf which you can clone an build in your workspace to obtain all message definitions that you need.
+
+
+
+
+
+
 
 ## Cyclone DDS Config
 In order to not multicast to other lab machines, we will need to setup [Cyclone-DDS](https://cyclonedds.io/docs/cyclonedds/latest/config/index.html).
