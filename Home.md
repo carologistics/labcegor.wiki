@@ -172,9 +172,21 @@ Encode the task at hand in CLIPS with the help of the [CLIPS basic programming g
 In addition, Chapter 12 (in particular up to 12.14) of the bpg serves as a reference for CLIPS functions available in every environment.
 
 ### Task 4
-Now that we got the first hang on CLIPS and it`s interfaces to the outside world, we can start with the RoboCup Logistics League Domain.
+Now that we got the first hang on CLIPS and it`s interfaces to the outside world, we can start with the RoboCup Logistics League domain.
+The goal of this task is to buffer a cap at a cap station.
+More precisely:
+1. drive with the first robot to the Cap Station 1 of team Magenta (M-CS1)
+1. pick up a cap carrier from the shelf
+1. place it on the input of the machine
+1. instruct the machine to buffer a cap ([RETRIEVE_CAP](https://github.com/robocup-logistics/rcll-protobuf-msgs/blob/e78fb0858b0ea15c5f6faee9d5ad19fed1fdcdb2/MachineDescription.proto)
+1. drive with the second robot to the output of M-CS1
+1. pick up the product with the second robot
+
+In order to work on this task, make sure to read through the following subsections that will help you get started.
 
 #### 1. RCLL Software Preliminaries
+The full rulebook of the league can be found [here (pdf)](https://github.com/robocup-logistics/rcll-rulebook/releases/download/2024/rulebook2024.pdf) for reference.
+
 The required software is bundled via containers with setup files in the [rcll-get-started](https://github.com/robocup-logistics/rcll-get-started/tree/tviehmann/lab-setup) repository.
 ```bash
 cd ~/
@@ -234,7 +246,7 @@ The workflow for starting a game is the following:
 1. You should see that the simulated robots are now connected.
 1. Switch to Production phase by clicking on the phase on top.
 
-#### Controlling a Robot via Protobuf
+#### 3. Controlling a Robot via Protobuf
 
 All communication in the RCLL is done by exchanging messages via broadcast peers that transmit protobuf messages. The [cx_protobuf_plugin](https://fawkesrobotics.github.io/ros2-clips-executive/clips_executive/plugins/protobuf_plugin.html) of the CLIPS-Executive lets you interface with protobuf from within CLIPS.
 
@@ -252,6 +264,23 @@ Check out the following articles:
 1. [Concepts and Terminologies](https://github.com/robocup-logistics/rcll-refbox/wiki/Concepts-and-Terminologies)
 1. The `General` section of the [Communication Protocol](https://github.com/robocup-logistics/rcll-refbox/wiki/Communication-Protocol) section.
 1. [Machine States](https://github.com/robocup-logistics/rcll-refbox/wiki/Machine-States)
+
+We will use protobuf for 3 things:
+1. Command the robots via messages defined in AgentTask.proto
+1. Instruct machines via messages in MachineInstructions.proto
+1. Observe the information sent by the refbox
+
+The ports used to communicate with the refbox are defined in [rcll-get-started/config/refbox/comm/default_comm.yaml](https://github.com/robocup-logistics/rcll-get-started/blob/tviehmann/lab-setup/config/refbox/comm/default_comm.yaml).
+
+The ports used to communicate with the simulator are defined in [rcll-get-started/simulator/config.yaml](https://github.com/robocup-logistics/rcll-get-started/blob/tviehmann/lab-setup/config/simulator/config.yaml).
+
+The main branch of this repository contains a code skeleton that you can use as a starting point.
+ - [init.clp](https://github.com/carologistics/labcegor/blob/main/labcegor_bringup/clips/rcll/init.clp) uses the [YAML Configuration Plugin](https://fawkesrobotics.github.io/ros2-clips-executive/clips_executive/plugins/config_plugin.html) to load [all relevant values](https://github.com/carologistics/labcegor/blob/main/labcegor_bringup/params/game.yaml) directly in the main CLIPS environment. This additionally requires the [Ament Index Plugin](https://fawkesrobotics.github.io/ros2-clips-executive/clips_executive/plugins/cx_ament_index.html).
+ - Based of the provided configuration, all relevant protobuf connections are established.
+ - [refbox-comm-init.clp](https://github.com/carologistics/labcegor/blob/main/labcegor_bringup/clips/rcll/refbox-comm-init.clp) opens protobuf connections to the refbox. It listens on the public channel and once it receives a team color from the refbox it additionally opens an encrypted private peer.
+ - [sim-comm-init.clp](https://github.com/carologistics/labcegor/blob/main/labcegor_bringup/clips/rcll/sim-comm-init.clp) opens the protobuf connections to the robots.
+ - [refbox-recv](https://github.com/carologistics/labcegor/blob/main/labcegor_bringup/clips/rcll/refbox-recv.clp) processes the basic game information for you.
+ - [deftemplates.clp](https://github.com/carologistics/labcegor/blob/main/labcegor_bringup/clips/rcll/deftemplates.clp) contains all deftemplates used in the skeleton.
 
 ## Cyclone DDS Config
 In order to not multicast to other lab machines, we will need to setup [Cyclone-DDS](https://cyclonedds.io/docs/cyclonedds/latest/config/index.html).
