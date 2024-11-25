@@ -174,17 +174,46 @@ In addition, Chapter 12 (in particular up to 12.14) of the bpg serves as a refer
 ### Task 4
 Now that we got the first hang on CLIPS and it`s interfaces to the outside world, we can start with the RoboCup Logistics League Domain.
 
+#### 1. RCLL Software Preliminaries
 The required software is bundled via containers with setup files in the [rcll-get-started](https://github.com/robocup-logistics/rcll-get-started/tree/tviehmann/lab-setup) repository.
 ```bash
 cd ~/
 git clone -b tviehmann/lab-setup https://github.com/robocup-logistics/rcll-get-started.git
 ```
-In essence, just sourcing the contained `setup.sh` file should provide you with a bunch of new terminal commands, all prefixed by `rc_` (press tab twice after typing the prefix to see a full list of commands).
+
+In order to use containers on our lab machines, we additionally add a local config `~/.config/containers/storage.conf`:
+
+```
+# This file is is the configuration file for all tools
+# that use the containers/storage library.
+# See man 5 containers-storage.conf for more information
+# The "container storage" table contains all of the server options.
+[storage]
+# Default Storage Driver
+driver = "overlay"
+
+# Primary Read/Write location of container storage
+graphroot = "/var/tmp/$USER/container/storage/"
+
+# Storage path for rootless users
+#
+rootless_storage_path = "/home/$USER/.containers/storage"
+```
+Additionally, make sure your user has a subgid and subuid range.
+If this is the case, the following command will return a non-empty output:
+
+```bash
+grep $USER /etc/subgid
+grep $USER /etc/subuid
+```
+#### 2. Starting a Game
+
+In essence, just sourcing the contained `setup.sh` file of the `rcll-get-started` repository should provide you with a bunch of new terminal commands, all prefixed by `rc_` (press tab twice after typing the prefix to see a full list of commands).
 ```
 cd ~/rcll-get-started
 source setup.sh
 ```
-We will just need the two commands
+We mainly need the two commands
 1. `rc_start` which starts everything
 2. `rc_stop` which stops everything
 
@@ -197,24 +226,32 @@ podman rm <c-id> # removes a container
 podman pod rm <p-id> # removes a pod
 ```
 
-#### Starting a Game
-
+The workflow for starting a game is the following:
+1. Run `rc_start`
 1. If everything is running correctly, you should be able to open a browser and go to [localhost:8080](http://localhost:8080) to see the refbox frontend.
 1. Pressing `ctrl` + `alt` + `o` lets you connect as referee.
-1. Press the play button in the top middle to go to Setup Phase
-1. Switch to Procuction phase by clicking on the phase on top.
+1. Press the play button in the top middle to go to Setup phase. This generates a new game instance.
+1. You should see that the simulated robots are now connected.
+1. Switch to Production phase by clicking on the phase on top.
 
 #### Controlling a Robot via Protobuf
 
-All communication in the RCLL is done via protobuf. The cx_protobuf_plugin of the CLIPS-Executive lets you interface with protobuf from within CLIPS.
+All communication in the RCLL is done by exchanging messages via broadcast peers that transmit protobuf messages. The [cx_protobuf_plugin](https://fawkesrobotics.github.io/ros2-clips-executive/clips_executive/plugins/protobuf_plugin.html) of the CLIPS-Executive lets you interface with protobuf from within CLIPS.
 
-There is already a useful repository containing message definitions at https://github.com/carologistics/rcll-protobuf which you can clone an build in your workspace to obtain all message definitions that you need.
+There is already a useful repository containing message definitions at https://github.com/carologistics/rcll-protobuf which you can clone an build in your workspace to obtain all message definitions that you need. A suitable plugin config is depicted below.
 
+```yaml
+    protobuf:
+      plugin: "cx::ProtobufPlugin"
+      pkg_share_dirs: ["rcll_protobuf_msgs"]
+      proto_paths: ["rcll-protobuf-msgs"]
+```
 
-
-
-
-
+Basic information about the refbox is described in the [wiki](https://github.com/robocup-logistics/rcll-refbox/wiki)
+Check out the following articles:
+1. [Concepts and Terminologies](https://github.com/robocup-logistics/rcll-refbox/wiki/Concepts-and-Terminologies)
+1. The `General` section of the [Communication Protocol](https://github.com/robocup-logistics/rcll-refbox/wiki/Communication-Protocol) section.
+1. [Machine States](https://github.com/robocup-logistics/rcll-refbox/wiki/Machine-States)
 
 ## Cyclone DDS Config
 In order to not multicast to other lab machines, we will need to setup [Cyclone-DDS](https://cyclonedds.io/docs/cyclonedds/latest/config/index.html).
@@ -258,3 +295,35 @@ source ~/.bashrc
 ```bash
 ros2 daemon stop
 ```
+## Colcon Symlinks and Default Configuration
+colcon accepts a range of arguments. One particularly handy feature is the ability to build using sym-links:
+```bash
+colcon build --symlink-install
+```
+This prevents files from being copied into the installation directory and instead just creates symbolic links.
+The benefits of this are that it costs less memory and that all changes to files in the source directory are also applied to the installed packages without a need for building the workspace again (this does not apply for files that are processed at build-time, such as C++ files that are compiled into binaries).
+E.g., changes to existing python launch files, yaml configuration or CLIPS files are directly available in the installed package.
+
+Limitations:
+1. Symbolic links are overridden by file copies again, if `colcon build` is called without the `--symlink-install` argument later.
+1. Symbolic links can not override file copies, if `colcon build --symlink-install` is called after a regular `colcon build`. To achieve the desired result in this scenario, just delete the build and install directory of your workspace and run `colcon build --symlink-install` again.
+1. New files cannot magically appear in the installation directory. Hence, if you create a new file, make sure to run `colcon build --symlink-install` again.
+
+It is also possible to define default arguments for colcon.
+
+Just create the following file in the .colcon directory of your home directory: `$HOME/.colcon/defaults.yaml`.
+An example configuration, also including some useful cmake args, is shown below:
+```yaml
+build:
+  cmake-args:
+    - -DBUILD_TESTING=OFF
+    - -DCMAKE_VERBOSE_MAKEFILE=ON
+    - -DCMAKE_BUILD_TYPE=Debug
+    - -DBUILD_TESTING=OFF 
+  symlink-install: true
+```
+In order for colcon to accept the default configuration, the COLCON_HOME variable needs to point to the .colcon directory location.
+```bash
+export COLCON_HOME=$HOME/.colcon/defaults.yamlA
+```
+(You might want to  add this to your `.bashrc` to automatically set the value in every terminal)
