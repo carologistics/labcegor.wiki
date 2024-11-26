@@ -353,6 +353,6 @@ build:
 ```
 In order for colcon to accept the default configuration, the COLCON_HOME variable needs to point to the .colcon directory location.
 ```bash
-export COLCON_HOME=$HOME/.colcon/defaults.yaml
+export COLCON_HOME=$HOME/.colcon/
 ```
 (You might want to  add this to your `.bashrc` to automatically set the value in every terminal)
