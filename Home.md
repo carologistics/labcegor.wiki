@@ -307,7 +307,7 @@ Paste this in:
 ```
 Lastly, register Cyclone-DDS as your ROS middleware (replace `<YOUR-USER-NAME>` by your user name) by putting these lines in your terminal config (`.bashrc`):
 ```bash
-gedit ~/.config.xml
+gedit ~/.bashrc
 ```
 ```bash
   export RMW_IMPLEMENTATION=rmw_cyclonedds_cpp
